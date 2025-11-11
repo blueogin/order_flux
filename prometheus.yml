@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: 'order_flux'
+    static_configs:
+      - targets: ['order_flux:9090']
+        labels:
+          instance: 'order_flux'
+          service: 'orderbook'
+
